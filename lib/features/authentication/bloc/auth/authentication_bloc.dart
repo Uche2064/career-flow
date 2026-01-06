@@ -1,5 +1,5 @@
-import 'package:career_flow/features/authentication/bloc/authentication_event.dart';
-import 'package:career_flow/features/authentication/bloc/authentication_state.dart';
+import 'package:career_flow/features/authentication/bloc/auth/authentication_event.dart';
+import 'package:career_flow/features/authentication/bloc/auth/authentication_state.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class AuthenticationBloc

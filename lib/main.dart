@@ -1,6 +1,7 @@
 import 'package:career_flow/cors/theme/app_theme.dart';
 import 'package:career_flow/cors/theme/theme_cubit.dart';
-import 'package:career_flow/features/authentication/bloc/authentication_bloc.dart';
+import 'package:career_flow/features/authentication/bloc/auth/authentication_bloc.dart';
+import 'package:career_flow/features/authentication/bloc/auth_view/auth_view_bloc.dart';
 import 'package:career_flow/router/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -13,7 +14,8 @@ void main() async {
     MultiBlocProvider(
       providers: [
         BlocProvider(create: (_) => ThemeCubit()),
-        BlocProvider(create: (_) => AuthenticationBloc())
+        BlocProvider(create: (_) => AuthenticationBloc()),
+        BlocProvider(create: (_) => AuthViewBloc()),
       ],
       child: CareerFlowApp(),
     ),

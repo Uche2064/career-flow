@@ -5,4 +5,5 @@ class RouteNames {
   static const home = '/';
   static const jobs = '/jobs';
   static const applications = '/applications';
+  static const verifyCode = '/verify-code';
 }

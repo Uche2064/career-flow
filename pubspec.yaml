@@ -23,14 +23,15 @@ dependencies:
   flutter_bloc: 9.1.1
   equatable: ^2.0.8
   get_storage: ^2.1.1 
+  iconsax: ^0.0.8
 
 flutter_native_splash:
   color: "#ffffff"
-  image: "assets/logo/career_flow_logo_foreground.png"
+  image: "assets/logo/career_flow_logo.png"
   fullscreen: true
 
   android_12:
-    image: "assets/logo/career_flow_logo_foreground.png"
+    image: "assets/logo/career_flow_logo.png"
     color: "#ffffff"
     icon_background_color: "#ffffff"
 
