@@ -14,6 +14,7 @@ final ThemeData darkTheme = ThemeData(
     secondary: AppColors.success,
     error: AppColors.error,
     surface: AppColors.backgroundDark,
+    onSurface: AppColors.textOnDark,
   ),
 
   appBarTheme: AppBarTheme(
@@ -22,49 +23,40 @@ final ThemeData darkTheme = ThemeData(
     elevation: 0,
   ),
 
-  textTheme:  TextTheme(
-     headlineLarge: GoogleFonts.poppins(
-      color: AppColors.textPrimary,
+  textTheme: TextTheme(
+    headlineLarge: GoogleFonts.poppins(
+      color: AppColors.textOnDark,
       fontSize: 24,
       fontWeight: FontWeight.bold,
     ),
     headlineMedium: GoogleFonts.poppins(
-      color: AppColors.textPrimary,
+      color: AppColors.textOnDark,
       fontSize: 20,
       fontWeight: FontWeight.bold,
     ),
     headlineSmall: GoogleFonts.poppins(
-      color: AppColors.textPrimary,
+      color: AppColors.textOnDark,
       fontSize: 16,
       fontWeight: FontWeight.bold,
     ),
     titleLarge: GoogleFonts.poppins(
-      color: AppColors.textPrimary,
+      color: AppColors.textOnDark,
       fontWeight: FontWeight.bold,
       fontSize: 20,
     ),
     titleMedium: GoogleFonts.poppins(
-      color: AppColors.textPrimary,
+      color: AppColors.textOnDark,
       fontWeight: FontWeight.w600,
       fontSize: 16,
     ),
     titleSmall: GoogleFonts.poppins(
-      color: AppColors.textPrimary,
+      color: AppColors.textOnDark,
       fontWeight: FontWeight.w600,
       fontSize: 14,
     ),
-    bodyLarge: GoogleFonts.poppins(
-      color: AppColors.textPrimary,
-      fontSize: 14,
-    ),
-    bodyMedium: GoogleFonts.poppins(
-      color: AppColors.textSecondary,
-      fontSize: 12,
-    ),
-    bodySmall: GoogleFonts.poppins(
-      color: AppColors.textSecondary,
-      fontSize: 10,
-    ),
+    bodyLarge: GoogleFonts.poppins(color: AppColors.textOnDark, fontSize: 14),
+    bodyMedium: GoogleFonts.poppins(color: AppColors.textOnDark, fontSize: 12),
+    bodySmall: GoogleFonts.poppins(color: AppColors.textOnDark, fontSize: 10),
   ),
 
   floatingActionButtonTheme: FloatingActionButtonThemeData(
@@ -76,9 +68,7 @@ final ThemeData darkTheme = ThemeData(
     style: ElevatedButton.styleFrom(
       backgroundColor: AppColors.primary,
       foregroundColor: Colors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
     ),
   ),
 
@@ -109,13 +99,7 @@ final ThemeData darkTheme = ThemeData(
     ),
     errorBorder: OutlineInputBorder(
       borderRadius: BorderRadius.circular(12),
-      borderSide: BorderSide(
-        color: AppColors.error,
-        width: 2,
-      ),
+      borderSide: BorderSide(color: AppColors.error, width: 2),
     ),
-
-   
-
   ),
 );

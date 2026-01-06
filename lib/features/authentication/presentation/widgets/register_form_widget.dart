@@ -122,7 +122,7 @@ class _RegisterFormWidgetState extends State<RegisterFormWidget> {
                     print(emailController.text);
                     print(passwordController.text);
                     print(fullNameController.text);
-                    context.pushReplacement(RouteNames.home);
+                    context.pushReplacement(RouteNames.main);
                   }
                 },
                 text: "Register",

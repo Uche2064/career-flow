@@ -1,9 +1,11 @@
+import 'package:email_validator/email_validator.dart';
+
 class Validators {
   static String? emailValidator(String? value) {
     if (value == null || value.isEmpty) {
       return 'Email is required';
     }
-    if (!value.contains('@')) {
+    if (!EmailValidator.validate(value)) {
       return 'Email is not valid';
     }
     return null;

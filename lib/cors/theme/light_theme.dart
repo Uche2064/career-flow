@@ -14,6 +14,7 @@ final ThemeData lightTheme = ThemeData(
     secondary: AppColors.success,
     error: AppColors.error,
     surface: AppColors.backgroundLight,
+    onSurface: AppColors.textPrimary,
   ),
 
   appBarTheme: AppBarTheme(

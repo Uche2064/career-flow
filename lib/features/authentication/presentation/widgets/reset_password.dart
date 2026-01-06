@@ -4,17 +4,15 @@ import 'package:career_flow/features/authentication/bloc/auth_view/auth_view_eve
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
-import 'package:iconsax/iconsax.dart';
-import 'package:pinput/pinput.dart';
 
-class VerifyCodeWidget extends StatefulWidget {
-  const VerifyCodeWidget({super.key});
+class ResetPassword extends StatefulWidget {
+  const ResetPassword({super.key});
 
   @override
-  State<VerifyCodeWidget> createState() => _VerifyCodeWidgetState();
+  State<ResetPassword> createState() => _ResetPasswordState();
 }
 
-class _VerifyCodeWidgetState extends State<VerifyCodeWidget> {
+class _ResetPasswordState extends State<ResetPassword> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);

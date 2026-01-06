@@ -21,7 +21,7 @@ class ForgotPasswordWidget extends StatelessWidget {
     return SizedBox(
       child: Column(
         children: [
-          Text("A verification code will be sent to your email"),
+          Text("A reset password link will be sent to your email"),
           Gap(20),
           Form(
             key: formKey,

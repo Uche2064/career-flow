@@ -22,13 +22,14 @@ class AuthSwitcher extends StatelessWidget {
         padding: EdgeInsets.symmetric(horizontal: 55, vertical: 10),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(50),
-          color: isActive ? Colors.white : Colors.transparent,
+          color: isActive
+              ? theme.colorScheme.onSurface.withValues(alpha: 0.2)
+              : Colors.transparent,
         ),
         child: Text(
           text,
           style: theme.textTheme.bodyLarge?.copyWith(
             fontWeight: FontWeight.bold,
-            color: isActive ? theme.primaryColor : Colors.black,
           ),
         ),
       ),

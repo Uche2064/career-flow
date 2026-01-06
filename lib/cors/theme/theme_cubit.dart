@@ -9,6 +9,8 @@ class ThemeCubit extends Cubit<ThemeMode> {
     _loadTheme();
   }
 
+  bool get isDark => state == ThemeMode.dark;
+
   void _loadTheme() {
     final storedTheme = _storage.read<String>(_themeKey);
     if(storedTheme == 'dark') {

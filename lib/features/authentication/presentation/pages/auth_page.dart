@@ -1,4 +1,5 @@
 import 'package:career_flow/cors/constants/image_string.dart';
+import 'package:career_flow/cors/theme/theme_cubit.dart';
 import 'package:career_flow/features/authentication/bloc/auth_view/auth_view_bloc.dart';
 import 'package:career_flow/features/authentication/bloc/auth_view/auth_view_event.dart';
 import 'package:career_flow/features/authentication/bloc/auth_view/auth_view_state.dart';
@@ -6,7 +7,7 @@ import 'package:career_flow/features/authentication/presentation/widgets/auth_sw
 import 'package:career_flow/features/authentication/presentation/widgets/forgot_password_widget.dart';
 import 'package:career_flow/features/authentication/presentation/widgets/login_form_widget.dart';
 import 'package:career_flow/features/authentication/presentation/widgets/register_form_widget.dart';
-import 'package:career_flow/features/authentication/presentation/widgets/verify_code_widget.dart';
+import 'package:career_flow/features/authentication/presentation/widgets/reset_password.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
@@ -19,6 +20,7 @@ class AuthPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final authViewBloc = context.watch<AuthViewBloc>();
+    final themeBloc = context.watch<ThemeCubit>();
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -38,8 +40,7 @@ class AuthPage extends StatelessWidget {
                 ),
                 Gap(40),
                 // App Name
-                authViewBloc.state != AuthViewState.forgotPassword &&
-                        authViewBloc.state != AuthViewState.verifyCode
+                authViewBloc.state != AuthViewState.forgotPassword
                     ? Text(
                         "Career Flow",
                         style: theme.textTheme.headlineLarge?.copyWith(
@@ -55,9 +56,7 @@ class AuthPage extends StatelessWidget {
                             },
                           ),
                           Text(
-                            authViewBloc.state == AuthViewState.forgotPassword
-                                ? "Forgot Password"
-                                : "Verify Code",
+                            "Forgot Password",
                             style: theme.textTheme.titleMedium,
                           ),
                         ],
@@ -78,7 +77,9 @@ class AuthPage extends StatelessWidget {
                                 alignment: Alignment.center,
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(50),
-                                  color: Colors.grey.shade200,
+                                  color: themeBloc.isDark
+                                      ? Colors.grey.shade800
+                                      : Colors.grey.shade200,
                                 ),
                                 child: Row(
                                   mainAxisAlignment:
@@ -122,7 +123,7 @@ class AuthPage extends StatelessWidget {
                             ],
                           )
                         : authViewBloc.state == AuthViewState.verifyCode
-                        ? VerifyCodeWidget()
+                        ? ResetPassword()
                         : ForgotPasswordWidget();
                   },
                 ),

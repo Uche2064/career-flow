@@ -92,7 +92,7 @@ class _LoginFormWidgetState extends State<LoginFormWidget> {
                         print("Form is valid");
                         print(emailController.text);
                         print(passwordController.text);
-                        context.pushReplacement(RouteNames.home);
+                        context.pushReplacement(RouteNames.main);
                       }
                     },
                     text: "Login",
