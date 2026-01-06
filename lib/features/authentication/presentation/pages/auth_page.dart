@@ -6,6 +6,7 @@ import 'package:career_flow/features/authentication/presentation/widgets/auth_sw
 import 'package:career_flow/features/authentication/presentation/widgets/forgot_password_widget.dart';
 import 'package:career_flow/features/authentication/presentation/widgets/login_form_widget.dart';
 import 'package:career_flow/features/authentication/presentation/widgets/register_form_widget.dart';
+import 'package:career_flow/features/authentication/presentation/widgets/verify_code_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
@@ -37,7 +38,8 @@ class AuthPage extends StatelessWidget {
                 ),
                 Gap(40),
                 // App Name
-                authViewBloc.state != AuthViewState.forgotPassword
+                authViewBloc.state != AuthViewState.forgotPassword &&
+                        authViewBloc.state != AuthViewState.verifyCode
                     ? Text(
                         "Career Flow",
                         style: theme.textTheme.headlineLarge?.copyWith(
@@ -53,7 +55,9 @@ class AuthPage extends StatelessWidget {
                             },
                           ),
                           Text(
-                            "Forgot Password",
+                            authViewBloc.state == AuthViewState.forgotPassword
+                                ? "Forgot Password"
+                                : "Verify Code",
                             style: theme.textTheme.titleMedium,
                           ),
                         ],
@@ -63,7 +67,8 @@ class AuthPage extends StatelessWidget {
                 // login or register switcher
                 BlocBuilder<AuthViewBloc, AuthViewState>(
                   builder: (context, state) {
-                    return state != AuthViewState.forgotPassword
+                    return state != AuthViewState.forgotPassword &&
+                            state != AuthViewState.verifyCode
                         ? Column(
                             children: [
                               AnimatedContainer(
@@ -116,6 +121,8 @@ class AuthPage extends StatelessWidget {
                               ),
                             ],
                           )
+                        : authViewBloc.state == AuthViewState.verifyCode
+                        ? VerifyCodeWidget()
                         : ForgotPasswordWidget();
                   },
                 ),

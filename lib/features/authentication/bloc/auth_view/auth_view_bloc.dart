@@ -7,6 +7,14 @@ class AuthViewBloc extends Bloc<AuthViewEvent, AuthViewState> {
     on<SwitchToLoginEvent>(_onSwitchToLoginEvent);
     on<SwitchToRegisterEvent>(_onSwitchToRegisterEvent);
     on<SwitchToForgotPasswordEvent>(_onSwitchToForgotPasswordEvent);
+    on<SwitchToVerifyCodeEvent>(_onSwitchToVerifyCodeEvent);
+  }
+
+  void _onSwitchToVerifyCodeEvent(
+    SwitchToVerifyCodeEvent event,
+    Emitter<AuthViewState> emit,
+  ) {
+    emit(AuthViewState.verifyCode);
   }
 
   void _onSwitchToLoginEvent(

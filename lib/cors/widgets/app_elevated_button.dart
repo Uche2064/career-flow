@@ -6,11 +6,13 @@ class AppElevatedButton extends StatelessWidget {
     required this.onPressed,
     required this.text,
     this.icon,
+    this.iconDirection,
   });
 
   final VoidCallback onPressed;
   final String text;
   final Widget? icon;
+  final IconAlignment? iconDirection;
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +22,7 @@ class AppElevatedButton extends StatelessWidget {
       height: 45,
       child: ElevatedButton.icon(
         onPressed: onPressed,
-        iconAlignment: IconAlignment.end,
+        iconAlignment: iconDirection ?? IconAlignment.end,
         icon: icon,
         label: Text(
           text,
