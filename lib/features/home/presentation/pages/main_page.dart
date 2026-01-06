@@ -1,8 +1,10 @@
+import 'package:career_flow/cors/theme/theme_cubit.dart';
 import 'package:career_flow/features/application/presentation/pages/applications_page.dart';
 import 'package:career_flow/features/job/presentation/pages/jobs_page.dart';
 import 'package:career_flow/features/home/presentation/pages/home_page.dart';
 import 'package:career_flow/features/profile/presentation/pages/profile_page.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
 import 'package:iconsax/iconsax.dart';
 
@@ -24,8 +26,38 @@ class _MainPageState extends State<MainPage> {
       ApplicationsPage(),
       ProfilePage(),
     ];
+    final themeBloc = context.read<ThemeCubit>();
+
     return Scaffold(
-      body: pages[_currentIndex],
+      appBar: AppBar(
+        title: Container(
+          padding: EdgeInsets.all(10),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: Colors.grey,
+            border: Border.all(color: Colors.white),
+          ),
+          child: Icon(Iconsax.user, size: 22),
+        ),
+        actions: [
+          IconButton(
+            icon: const Icon(Iconsax.setting, size: 22),
+            onPressed: () {},
+          ),
+          IconButton(
+            icon: Icon(themeBloc.isDark ? Iconsax.moon : Iconsax.sun, size: 22),
+            onPressed: () {
+              themeBloc.toggleTheme();
+            },
+          ),
+        ],
+      ),
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+          child: pages[_currentIndex],
+        ),
+      ),
       bottomNavigationBar: Container(
         padding: EdgeInsets.symmetric(vertical: 20, horizontal: 15),
         decoration: BoxDecoration(borderRadius: BorderRadius.circular(25)),

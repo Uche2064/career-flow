@@ -1,7 +1,5 @@
-import 'package:career_flow/cors/theme/theme_cubit.dart';
 import 'package:career_flow/cors/utils/helper_functions.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:gap/gap.dart';
 import 'package:iconsax/iconsax.dart';
 
@@ -11,37 +9,11 @@ class HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final themeBloc = context.read<ThemeCubit>();
     return Scaffold(
-      appBar: AppBar(
-        title: Container(
-          padding: EdgeInsets.all(10),
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: Colors.grey,
-            border: Border.all(color: Colors.white),
-          ),
-          child: Icon(Iconsax.user, size: 22),
-        ),
-        actions: [
-          IconButton(
-            icon: const Icon(Iconsax.setting, size: 22),
-            onPressed: () {},
-          ),
-          IconButton(
-            icon: Icon(themeBloc.isDark ? Iconsax.moon : Iconsax.sun, size: 22),
-            onPressed: () {
-              themeBloc.toggleTheme();
-            },
-          ),
-        ],
-      ),
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: SingleChildScrollView(
           child: Column(
             children: [
-              Gap(20),
               // greeting card
               SizedBox(
                 width: double.infinity,
@@ -115,7 +87,8 @@ class HomePage extends StatelessWidget {
               ),
               Gap(20),
               // recent application list, sorted by date
-              Expanded(child: _recentApplicationList(context)),
+              _recentApplicationList(context),
+              Gap(40),
             ],
           ),
         ),
@@ -126,8 +99,9 @@ class HomePage extends StatelessWidget {
   Widget _recentApplicationList(BuildContext context) {
     return ListView.separated(
       addAutomaticKeepAlives: false,
-      cacheExtent: 5,
       itemCount: 10,
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
       separatorBuilder: (context, index) => Gap(20),
       itemBuilder: (context, index) => _recentApplicationCard(
         context: context,

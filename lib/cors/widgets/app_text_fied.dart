@@ -5,7 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 class AppTextFied extends StatelessWidget {
   const AppTextFied({
     super.key,
-    required this.label,
+    this.label,
     required this.controller,
     this.hintText,
     this.leading,
@@ -15,7 +15,7 @@ class AppTextFied extends StatelessWidget {
     this.required,
     this.onChanged,
   });
-  final String label;
+  final String? label;
   final TextEditingController controller;
   final String? hintText;
   final Widget? leading;
@@ -28,16 +28,18 @@ class AppTextFied extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(
       children: [
-        Align(
-          alignment: Alignment.topLeft,
-          child: Row(
-            children: [
-              Text(label),
-              if (required ?? false)
-                Text(" *", style: GoogleFonts.poppins(color: Colors.red)),
-            ],
-          ),
-        ),
+        label != null
+            ? Align(
+                alignment: Alignment.topLeft,
+                child: Row(
+                  children: [
+                    Text(label!),
+                    if (required ?? false)
+                      Text(" *", style: GoogleFonts.poppins(color: Colors.red)),
+                  ],
+                ),
+              )
+            : Gap(0),
         Gap(8),
         TextFormField(
           controller: controller,
