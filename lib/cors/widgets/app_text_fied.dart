@@ -40,7 +40,7 @@ class AppTextFied extends StatelessWidget {
                 ),
               )
             : Gap(0),
-        Gap(8),
+        if (label != null) Gap(8),
         TextFormField(
           controller: controller,
           obscureText: obscureText,

@@ -23,7 +23,7 @@ class AuthSwitcher extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(50),
           color: isActive
-              ? theme.colorScheme.onSurface.withValues(alpha: 0.2)
+              ? theme.colorScheme.onSurface.withValues(alpha: 0.05)
               : Colors.transparent,
         ),
         child: Text(

@@ -1,6 +1,5 @@
 import 'package:career_flow/cors/widgets/app_elevated_button.dart';
 import 'package:career_flow/cors/widgets/app_text_fied.dart';
-import 'package:career_flow/cors/widgets/page_title.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:iconsax/iconsax.dart';
@@ -61,20 +60,13 @@ class JobsPage extends StatelessWidget {
 
   Widget _buildJobsList(BuildContext context) {
     final theme = Theme.of(context);
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        color: theme.colorScheme.onError,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: ListView.separated(
-        addAutomaticKeepAlives: false,
-        itemCount: 10,
-        shrinkWrap: true,
-        physics: const NeverScrollableScrollPhysics(),
-        itemBuilder: (context, index) => _buildJobListCard(theme),
-        separatorBuilder: (context, index) => Gap(20),
-      ),
+    return ListView.separated(
+      addAutomaticKeepAlives: false,
+      itemCount: 10,
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemBuilder: (context, index) => _buildJobListCard(theme),
+      separatorBuilder: (context, index) => Gap(20),
     );
   }
 
@@ -85,13 +77,13 @@ class JobsPage extends StatelessWidget {
         color: theme.colorScheme.surface,
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
-          color: theme.colorScheme.onSurface.withValues(alpha: 0.1),
+          color: theme.colorScheme.onSurface.withValues(alpha: 0.05),
         ),
         boxShadow: [
           BoxShadow(
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.1),
-            blurRadius: 10,
-            offset: const Offset(0, 5),
+            color: theme.colorScheme.onSurface.withValues(alpha: 0.05),
+            blurRadius: 2,
+            offset: const Offset(0, 2),
           ),
         ],
       ),

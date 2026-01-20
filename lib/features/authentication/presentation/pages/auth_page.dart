@@ -77,9 +77,11 @@ class AuthPage extends StatelessWidget {
                                 alignment: Alignment.center,
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(50),
-                                  color: themeBloc.isDark
-                                      ? Colors.grey.shade800
-                                      : Colors.grey.shade200,
+                                  color: theme.colorScheme.surface,
+                                  border: Border.all(
+                                    color: theme.colorScheme.onSurface
+                                        .withValues(alpha: 0.05),
+                                  ),
                                 ),
                                 child: Row(
                                   mainAxisAlignment:
